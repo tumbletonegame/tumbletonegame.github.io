@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>A Tumbletone level</title><meta name="description" content="Somebody made a level in Tumbletone. Can you beat it?"><meta property="og:title" content="A level in Tumbletone"><meta property="og:description" content="Somebody made this level. Can you beat it?">
+<style>body{font:17px/1.6 system-ui,sans-serif;max-width:40rem;margin:0 auto;padding:2rem 1.25rem;color:#1b1821;background:#fbf6ea}h1{font-size:1.7rem;line-height:1.2}a{color:#8a3b12}.go{display:block;text-align:center;background:#ffb21e;color:#0d0b12;border:3px solid #0d0b12;border-radius:6px;box-shadow:5px 5px 0 #0d0b12;padding:.9rem;margin:1.5rem 5px 1.5rem 0;font-weight:800;font-size:1.2rem;text-decoration:none}.go[hidden]{display:none}</style></head><body>
+<h1>Can you beat this level?</h1>
+<p id="txt">Somebody made it in Tumbletone, a rhythm game for Android.</p>
+<a class="go" id="go" hidden>Open in Tumbletone</a>
+<p id="more">You need the game on your phone. Tumbletone is coming to Google Play.</p>
+<p><a href="./">About Tumbletone</a></p>
+<script>
+// The link holds only the number of the level. This page sends it nowhere: it hands it to the game
+(function () {
+  var q = new URLSearchParams(location.search), id = q.get('id') || '', $ = function (i) { return document.getElementById(i); };
+  if (!/^[a-z0-9]{4,24}$/.test(id)) { $('txt').textContent = 'This link is not complete. Ask your friend to send it again.'; $('more').hidden = true; return; }
+  if (!/Android/i.test(navigator.userAgent)) { $('more').textContent = 'Open this link on an Android phone that has the game. Tumbletone is coming to Google Play.'; return; }
+  var back = location.origin + location.pathname + '?id=' + id + '&no=1';
+  $('go').href = 'intent://' + location.host + location.pathname + '?id=' + id + '#Intent;scheme=https;package=com.tumbletone.game;S.browser_fallback_url=' + encodeURIComponent(back) + ';end'; $('go').hidden = false;
+  if (q.get('no')) $('more').textContent = 'The game did not open. It is not on this phone yet, or it is an older version that cannot open links.';
+})();
+</script>
+</body></html>
