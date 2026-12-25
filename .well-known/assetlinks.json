@@ -1,0 +1,10 @@
+[{
+"relation": ["delegate_permission/common.handle_all_urls"],
+"target": {
+"namespace": "android_app",
+"package_name": "com.tumbletone.game",
+"sha256_cert_fingerprints": [
+"56:F7:26:BF:5B:EB:7F:22:8F:6F:67:46:74:F3:72:32:DC:18:0E:45:97:81:06:FD:28:55:09:B4:9F:A1:91:26"
+]
+}
+}]
